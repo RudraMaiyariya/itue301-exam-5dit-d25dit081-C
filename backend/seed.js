@@ -44,19 +44,33 @@ const seedDatabase = async () => {
   const customerPassword = await bcrypt.hash('Customer@123', 10);
   const agentPassword = await bcrypt.hash('Agent@123', 10);
 
-  const [customer, agent] = await Customer.insertMany([
+  const [rudra, meet] = await Customer.insertMany([
     {
-      name: 'Aarav Patel',
-      email: 'aarav@swiftparcel.in',
+      name: 'Rudra Maiyariya',
+      email: 'rudra@swiftparcel.in',
       password: customerPassword,
       phone: '9876543210',
       role: 'customer',
     },
     {
-      name: 'Vikram Desai',
-      email: 'agent@swiftparcel.in',
+      name: 'Meet Thacker',
+      email: 'meet@swiftparcel.in',
+      password: customerPassword,
+      phone: '9825011122',
+      role: 'customer',
+    },
+    {
+      name: 'Harshil Patel',
+      email: 'harshil@swiftparcel.in',
+      password: customerPassword,
+      phone: '9825033344',
+      role: 'customer',
+    },
+    {
+      name: 'Shafin Nigamana',
+      email: 'shafin@swiftparcel.in',
       password: agentPassword,
-      phone: '9825011223',
+      phone: '9825055566',
       role: 'agent',
     },
   ]);
@@ -64,7 +78,7 @@ const seedDatabase = async () => {
   await Parcel.insertMany([
     {
       trackingId: 'SP10002401',
-      customerId: customer._id,
+      customerId: rudra._id,
       originHubId: hubs[0]._id,
       destinationCity: 'Rajkot',
       weightKg: 2,
@@ -74,7 +88,7 @@ const seedDatabase = async () => {
     },
     {
       trackingId: 'SP10002402',
-      customerId: customer._id,
+      customerId: rudra._id,
       originHubId: hubs[1]._id,
       destinationCity: 'Surat',
       weightKg: 4.5,
@@ -82,11 +96,21 @@ const seedDatabase = async () => {
       charge: computeParcelCharge(4.5, 'standard'),
       status: 'in-transit',
     },
+    {
+      trackingId: 'SP10002403',
+      customerId: meet._id,
+      originHubId: hubs[2]._id,
+      destinationCity: 'Ahmedabad',
+      weightKg: 1.5,
+      serviceType: 'express',
+      charge: computeParcelCharge(1.5, 'express'),
+      status: 'out-for-delivery',
+    },
   ]);
 
   console.log('[SEED] Hubs seeded:', hubs.length);
-  console.log('[SEED] Customer login: aarav@swiftparcel.in / Customer@123');
-  console.log('[SEED] Agent login   : agent@swiftparcel.in / Agent@123');
+  console.log('[SEED] Customer: rudra@swiftparcel.in / Customer@123');
+  console.log('[SEED] Agent   : shafin@swiftparcel.in / Agent@123');
 
   await mongoose.disconnect();
 };

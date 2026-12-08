@@ -19,7 +19,6 @@ const BookParcelPage = () => {
   const [error, setError] = useState('');
   const [bookedParcel, setBookedParcel] = useState(null);
 
-  // Derived during render from weightKg and serviceType (not stored in separate state)
   const parsedWeight = parseFloat(weightKg);
   const estimatedCharge =
     !Number.isNaN(parsedWeight) && parsedWeight > 0
@@ -85,24 +84,19 @@ const BookParcelPage = () => {
   return (
     <main className="page-shell">
       <div className="page-header">
-        <div>
-          <h1 className="page-title">Book a Parcel</h1>
-          <p className="page-subtitle">
-            Select an operational dispatch hub and enter shipment weight for instant tariff calculation.
-          </p>
-        </div>
+        <h1 className="page-title">Book a Parcel</h1>
         <Link to="/my-parcels" className="btn btn-primary">
-          View My Parcels
+          My Parcels
         </Link>
       </div>
 
-      <section className="card" style={{ maxWidth: '640px' }}>
+      <section className="card" style={{ maxWidth: '600px', margin: '0 auto' }}>
         {error && <div className="alert alert-error">{error}</div>}
 
         {bookedParcel && (
           <div className="alert alert-success">
-            <strong>Parcel Booked!</strong> Tracking ID:{' '}
-            <span className="mono">{bookedParcel.trackingId}</span> · Final Charge: ₹
+            <strong>Parcel Booked.</strong> Tracking ID:{' '}
+            <span className="mono">{bookedParcel.trackingId}</span> · Charge: ₹
             {bookedParcel.charge}
           </div>
         )}
@@ -135,13 +129,12 @@ const BookParcelPage = () => {
               type="text"
               value={destinationCity}
               onChange={(e) => setDestinationCity(e.target.value)}
-              placeholder="e.g. Vadodara, Surat, Rajkot"
               required
             />
           </div>
 
           <div className="field">
-            <label htmlFor="weightKg">Parcel Weight (kg)</label>
+            <label htmlFor="weightKg">Weight (kg)</label>
             <input
               id="weightKg"
               type="number"
@@ -165,7 +158,7 @@ const BookParcelPage = () => {
                   checked={serviceType === 'standard'}
                   onChange={(e) => setServiceType(e.target.value)}
                 />
-                <span>Standard (1×)</span>
+                <span>Standard</span>
               </label>
               <label className={`radio-tile ${serviceType === 'express' ? 'selected' : ''}`}>
                 <input
@@ -175,7 +168,7 @@ const BookParcelPage = () => {
                   checked={serviceType === 'express'}
                   onChange={(e) => setServiceType(e.target.value)}
                 />
-                <span>Express (1.5×)</span>
+                <span>Express</span>
               </label>
             </div>
           </div>
@@ -186,7 +179,7 @@ const BookParcelPage = () => {
           </div>
 
           <button type="submit" className="btn btn-primary" disabled={submitting || hubsLoading}>
-            {submitting ? 'Booking Parcel…' : 'Confirm & Book Parcel'}
+            {submitting ? 'Booking…' : 'Book Parcel'}
           </button>
         </form>
       </section>

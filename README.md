@@ -16,8 +16,8 @@ SwiftParcel replaces manual phone bookings and spreadsheet tracking with a React
    npm run seed
    ```
    **Seeded Credentials:**
-   - **Customer:** `aarav@swiftparcel.in` / `Customer@123`
-   - **Agent:** `agent@swiftparcel.in` / `Agent@123`
+   - **Customers:** `rudra@swiftparcel.in`, `meet@swiftparcel.in`, `harshil@swiftparcel.in` (`Customer@123`)
+   - **Agent:** `shafin@swiftparcel.in` (`Agent@123`)
 
 ---
 
@@ -54,8 +54,8 @@ Measured from `npm run build` (`vite build`) before and after converting `AgentP
 
 | Build Configuration | Main JS Bundle (`index-*.js`) | Gzipped Size | Separate `AgentPanel` Chunk |
 | --- | --- | --- | --- |
-| **Before Lazy Loading** | `180.49 kB` | `58.20 kB` | None (bundled in main) |
-| **After Lazy Loading** | `178.74 kB` | `58.04 kB` | `3.08 kB` (`1.22 kB` gzip) |
+| **Before Lazy Loading** | `178.48 kB` | `57.48 kB` | None (bundled in main) |
+| **After Lazy Loading** | `177.03 kB` | `57.42 kB` | `2.79 kB` (`1.10 kB` gzip) |
 
 ---
 

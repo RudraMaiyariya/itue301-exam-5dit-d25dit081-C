@@ -68,22 +68,15 @@ const AgentPanel = () => {
   return (
     <main className="page-shell">
       <div className="page-header">
-        <div>
-          <h1 className="page-title">Agent Dispatch Panel</h1>
-          <p className="page-subtitle">
-            Lazy-loaded agent workspace for parcel status updates and regional hub toggles.
-          </p>
-        </div>
+        <h1 className="page-title">Agent Dispatch Panel</h1>
       </div>
 
       {message && <div className="alert alert-success">{message}</div>}
 
       <section className="card" style={{ marginBottom: '1.5rem' }}>
-        <h2 style={{ fontSize: '1.1rem', marginBottom: '0.75rem', color: 'var(--brand-deep)' }}>
-          Status Update Queue (Placeholder &amp; Live Controls)
-        </h2>
+        <h2 style={{ fontSize: '1.08rem', marginBottom: '0.75rem' }}>Parcel Status Updates</h2>
         {loading ? (
-          <p>Loading dispatch queue…</p>
+          <p>Loading…</p>
         ) : (
           <table className="agent-table">
             <thead>
@@ -114,7 +107,7 @@ const AgentPanel = () => {
                           Move to {next}
                         </button>
                       ) : (
-                        <span style={{ color: 'var(--ink-secondary)' }}>Final state</span>
+                        <span style={{ color: 'var(--ink-secondary)' }}>Done</span>
                       )}
                     </td>
                   </tr>
@@ -126,9 +119,7 @@ const AgentPanel = () => {
       </section>
 
       <section className="card">
-        <h2 style={{ fontSize: '1.1rem', marginBottom: '0.75rem', color: 'var(--brand-deep)' }}>
-          Hub Operational Status (Cache Invalidation)
-        </h2>
+        <h2 style={{ fontSize: '1.08rem', marginBottom: '0.75rem' }}>Hub Status</h2>
         <table className="agent-table">
           <thead>
             <tr>
@@ -150,7 +141,7 @@ const AgentPanel = () => {
                     className="btn btn-danger-outline"
                     onClick={() => toggleHub(h._id)}
                   >
-                    Toggle Status
+                    Toggle
                   </button>
                 </td>
               </tr>

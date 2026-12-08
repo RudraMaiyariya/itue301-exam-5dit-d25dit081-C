@@ -76,7 +76,6 @@ const MyParcelsPage = () => {
     }
   };
 
-  // Client-side filtering without firing a new API request
   const filteredParcels =
     statusFilter === 'All'
       ? parcels
@@ -85,16 +84,11 @@ const MyParcelsPage = () => {
   return (
     <main className="page-shell">
       <div className="page-header">
-        <div>
-          <h1 className="page-title">My Parcels</h1>
-          <p className="page-subtitle">
-            Track live shipment progress or cancel parcels that are still in booked state.
-          </p>
-        </div>
+        <h1 className="page-title">My Parcels</h1>
 
         <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontWeight: 600, fontSize: '0.9rem' }}>
-            Filter Status:
+          <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+            Status:
           </label>
           <select
             id="statusFilter"
@@ -110,14 +104,12 @@ const MyParcelsPage = () => {
         </div>
       </div>
 
-      {loading && <div className="loading-box">Loading your parcels…</div>}
+      {loading && <div className="loading-box">Loading parcels…</div>}
 
       {!loading && error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="loading-box">
-          No parcels match the selected filter ({statusFilter}).
-        </div>
+        <div className="loading-box">No parcels found ({statusFilter}).</div>
       )}
 
       {!loading && !error && filteredParcels.length > 0 && (
