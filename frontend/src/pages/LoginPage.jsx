@@ -53,6 +53,11 @@ const LoginPage = () => {
   return (
     <main className="auth-center">
       <section className="auth-card">
+        <div className="auth-brand">
+          <span className="auth-brand-icon" aria-hidden="true">S</span>
+          <span className="auth-brand-name">SwiftParcel</span>
+        </div>
+
         <div className="tab-row">
           <button
             type="button"

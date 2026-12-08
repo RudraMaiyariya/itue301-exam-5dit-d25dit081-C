@@ -54,8 +54,8 @@ Measured from `npm run build` (`vite build`) before and after converting `AgentP
 
 | Build Configuration | Main JS Bundle (`index-*.js`) | Gzipped Size | Separate `AgentPanel` Chunk |
 | --- | --- | --- | --- |
-| **Before Lazy Loading** | `178.48 kB` | `57.48 kB` | None (bundled in main) |
-| **After Lazy Loading** | `177.03 kB` | `57.42 kB` | `2.79 kB` (`1.10 kB` gzip) |
+| **Before Lazy Loading** | `180.06 kB` | `57.71 kB` | None (bundled in main) |
+| **After Lazy Loading** | `177.92 kB` | `57.55 kB` | `3.47 kB` (`1.36 kB` gzip) |
 
 ---
 

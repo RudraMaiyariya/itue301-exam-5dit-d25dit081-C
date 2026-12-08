@@ -81,6 +81,11 @@ const MyParcelsPage = () => {
       ? parcels
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
+  const activeCount = parcels.filter((p) =>
+    ['booked', 'in-transit', 'out-for-delivery'].includes(p.status)
+  ).length;
+  const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
+
   return (
     <main className="page-shell">
       <div className="page-header">
@@ -103,6 +108,23 @@ const MyParcelsPage = () => {
           </select>
         </div>
       </div>
+
+      {!loading && !error && (
+        <div className="summary-strip">
+          <div className="summary-tile">
+            <span className="summary-label">Total</span>
+            <span className="summary-count">{parcels.length}</span>
+          </div>
+          <div className="summary-tile">
+            <span className="summary-label">Active</span>
+            <span className="summary-count">{activeCount}</span>
+          </div>
+          <div className="summary-tile">
+            <span className="summary-label">Delivered</span>
+            <span className="summary-count">{deliveredCount}</span>
+          </div>
+        </div>
+      )}
 
       {loading && <div className="loading-box">Loading parcels…</div>}
 
